@@ -53,3 +53,5 @@ jobs:
 
       - name: Template with default values
         run: helm template garnet ./charts/open-webui --namespace garnet > /dev/null
+
+    
