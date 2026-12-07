@@ -930,12 +930,6 @@ privacyProxy:
   topologySpreadConstraints: []
   # -- Additional init containers
   initContainers: []
-  # -- Additional volumes
-  extraVolumes: []
-  # -- Additional volume mounts
-  extraVolumeMounts: []
-  # -- Additional sidecar containers
-  extraContainers: []
 
 # Garnet Dashboard provides monitoring and management for the deployed stack.
 garnetDashboard:
@@ -1010,18 +1004,26 @@ garnetDashboard:
 
 docling:
   # -- Enable the Docling document extraction service
-  enabled: false
+  enabled: true
   image:
     # -- Docling image repository (CPU variant)
     repository: quay.io/docling-project/docling-serve-cpu
     # -- Image tag
-    tag: "latest"
+    tag: "v1.41.0"
+    # -- Image digest (overrides tag when set, e.g. sha256:abc123)
+    digest: ""
     # -- Image pull policy
-    pullPolicy: Always
+    pullPolicy: IfNotPresent
   # -- Pull secrets for the Docling image
   imagePullSecrets: []
   # -- Number of replicas
   replicaCount: 1
+  # -- Update strategy
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   # -- Additional environment variables
   extraEnvVars:
     - name: DOCLING_SERVE_ENABLE_UI
@@ -1060,16 +1062,26 @@ docling:
   service:
     # -- Service type
     type: ClusterIP
-    # -- Service port
+    # -- Service and container port
     port: 5001
-    # -- Container port
-    containerPort: 5001
+    # -- Additional annotations for the Service
+    annotations: {}
+    # -- Additional labels for the Service
+    labels: {}
   # -- Node labels for pod assignment
   nodeSelector: {}
   # -- Tolerations for pod assignment
   tolerations: []
   # -- Affinity for pod assignment
   affinity: {}
+  # -- Extra labels added to the Deployment metadata
+  extraLabels: {}
+  # -- Extra environment variables from ConfigMaps or Secrets
+  extraEnvFrom: []
+  # -- Extra volume mounts for the docling container
+  extraVolumeMounts: []
+  # -- Extra volumes for the docling pod
+  extraVolumes: []
 
 garnetSecrets:
   # -- Set to true to let the chart create and manage the Secret.
