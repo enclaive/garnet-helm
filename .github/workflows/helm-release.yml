@@ -58,6 +58,6 @@ jobs:
             exit 1
           fi
           for pkg in "${pkgs[@]}"; do
-            echo "Pushing ${pkg} to harbor.enclaive.cloud/garnet"
-            helm push "${pkg}" oci://harbor.enclaive.cloud/garnet
+            echo "Pushing ${pkg} to harbor.enclaive.cloud/garnetdemo/garnet-helm"
+            helm push "${pkg}" oci://harbor.enclaive.cloud/garnetdemo/garnet-helm
           done
